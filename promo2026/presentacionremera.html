@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Promo - Remera Oficial</title>
+    <style>
+        /* --- CSS: Estilos Generales --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #121214;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #4e60ff, #23f9e7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #a0a0a5;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        .card-container {
+            background-color: #1a1a1e;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid #2a2a30;
+        }
+
+        /* --- Sección de Imágenes --- */
+        .image-showcase {
+            position: relative;
+            background-color: #26262b;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .image-showcase img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            padding: 10px;
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- Botones JavaScript --- */
+        .selector-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #26262b;
+            color: #fff;
+            border: 2px solid #3a3a42;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            border-color: #ff4e50;
+        }
+
+        .btn.active {
+            background: linear-gradient(45deg, #4e5dff, #23f9ce);
+            border-color: transparent;
+            color: #121214;
+        }
+
+        /* --- Detalles de la Remera --- */
+        .details h2 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .details p {
+            color: #a0a0a5;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgb(27, 50, 202);
+            color: #4efffc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NUESTRA PROMOOOOOO</h1>
+        <p>Un momento que no vuelve</p>
+    </header>
+
+    <div class="card-container">
+        <div class="image-showcase">
+            <img id="remera-img" src="imagen1.jpg" alt="Diseño de la Remera - Vista 1">
+        </div>
+
+        <div class="selector-buttons">
+            <button class="btn active" onclick="cambiarVista('vista1', this)">Yo</button>
+            <button class="btn" onclick="cambiarVista('vista2', this)">Los pibes</button>
+        </div>
+
+        <div class="details">
+            <span class="badge">Edición 2026</span>
+            <h2>Remera de la Promo</h2>
+            <p>un recuerdo inolvidable, algo que no va a volver a repetirse. VAMOS 6°1°!!</p>
+        </div>
+    </div>
+
+    <script>
+        // Rutas con los nombres exactos que usaste
+        const imagenes = {
+            vista1: "imagen1.jpg",
+            vista2: "imagen2.jpg"
+        };
+
+        function cambiarVista(vista, botonActivo) {
+            const imgElement = document.getElementById('remera-img');
+            
+            if (vista === 'vista1') {
+                imgElement.src = imagenes.vista1;
+                imgElement.alt = "Diseño de la Remera - Vista 1";
+            } else if (vista === 'vista2') {
+                imgElement.src = imagenes.vista2;
+                imgElement.alt = "Diseño de la Remera - Vista 2";
+            }
+
+            // Cambiar el botón activo visualmente
+            const botones = document.querySelectorAll('.btn');
+            botones.forEach(btn => btn.classList.remove('active'));
+            botonActivo.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
